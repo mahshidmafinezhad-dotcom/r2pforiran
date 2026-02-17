@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>R2P for Iran</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffffff;
+      padding: 60px;
+    }
+    h2 {
+      font-size: 28px;
+    }
+    input {
+      padding: 12px;
+      width: 280px;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+    button {
+      padding: 12px 28px;
+      font-size: 16px;
+      background: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Send Your Message</h2>
+<p>Enter your name and click below to compose your email.</p>
+
+<input type="text" id="nameBox" placeholder="Your Full Name">
+
+<br>
+
+<button onclick="sendEmail()">Compose Email</button>
+
+<script>
+function sendEmail() {
+  const name = encodeURIComponent(document.getElementById('nameBox').value);
+
+  const email = "mmafinezhad@yahoo.com";
+  const subject = encodeURIComponent("r2pforiran");
+  
+  const bodyText =
+    "free Iran\n\n" +
+    "Sincerely,\n" +
+    name;
+
+  const body = encodeURIComponent(bodyText);
+
+  window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+}
+</script>
+
+</body>
+</html>
